@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resgate seus Robux</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #0b0a08;
+            background-image: radial-gradient(circle at 50% 20%, #1a160f 0%, #0b0a08 70%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .robux-icon-container {
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .robux-logo {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #ffd700 0%, #cca100 50%, #997800 100%);
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+            position: relative;
+            transform: rotate(15deg);
+        }
+
+        .robux-logo::before {
+            content: '';
+            width: 28px;
+            height: 28px;
+            background: #0b0a08;
+            border-radius: 6px;
+            transform: rotate(-15deg);
+            position: absolute;
+        }
+
+        .area-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .progress-container {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: #8c8573;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .progress-info .percentage {
+            color: #d4af37;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background-color: #1f1b14;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .card {
+            width: 100%;
+            background: linear-gradient(180deg, rgba(26, 22, 15, 0.7) 0%, rgba(15, 13, 9, 0.9) 100%);
+            border: 1px solid #2a2316;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffd700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #9e9581;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #8c8573;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            background-color: #12100c;
+            border: 1px solid #2a2316;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .input-field:focus {
+            border-color: #d4af37;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            background-color: #12100c;
+            border: 1px solid #2a2316;
+            border-radius: 12px;
+            padding: 14px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            border-color: #d4af37;
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        .btn-gold {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+            color: #0b0a08;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: filter 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-tiktok {
+            background: linear-gradient(135deg, #ff0050 0%, #00f2fe 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(255, 0, 80, 0.3);
+        }
+
+        .btn-kwai {
+            background: linear-gradient(135deg, #ff7b00 0%, #ff4500 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.3);
+        }
+
+        .instructions-box {
+            background-color: #12100c;
+            border: 1px solid #2a2316;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #c2b9a5;
+            margin-bottom: 15px;
+        }
+
+        .instructions-box ol {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+
+        .instructions-box li {
+            margin-bottom: 6px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="robux-icon-container">
+        <div class="robux-logo"></div>
+    </div>
+    <div class="area-title">Área de Participação</div>
+
+    <div class="progress-container">
+        <div class="progress-info">
+            <span id="stepText">Etapa 1 de 3</span>
+            <span id="percentageText" class="percentage">33%</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill" style="width: 33%;"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        
+        <!-- ETAPA 1: Nick -->
+        <div id="step1">
+            <div class="card-title">RESGATE SEUS ROBUX</div>
+            <div class="card-desc">Informe seu nick do Roblox para iniciar sua participação.</div>
+            
+            <label class="input-label" for="nick">Seu nick do Roblox</label>
+            <input type="text" id="nick" class="input-field" placeholder="Ex: PlayerGold123">
+            
+            <button class="btn-gold" onclick="avancarEtapa(2)">Continuar &gt;</button>
+        </div>
+
+        <!-- ETAPA 2: Quantidade de Robux -->
+        <div id="step2" class="hidden">
+            <div class="card-title">ESCOLHA A QUANTIDADE</div>
+            <div class="card-desc">Selecione quantos Robux você deseja resgatar para sua conta.</div>
+            
+            <div class="options-grid">
+                <div class="option-btn selected" onclick="selecionarRobux(this, '400')">400 Robux</div>
+                <div class="option-btn" onclick="selecionarRobux(this, '800')">800 Robux</div>
+                <div class="option-btn" onclick="selecionarRobux(this, '1.700')">1.700 Robux</div>
+                <div class="option-btn" onclick="selecionarRobux(this, '4.500')">4.500 Robux</div>
+                <div class="option-btn" onclick="selecionarRobux(this, '10.000')" style="grid-column: span 2;">10.000 Robux</div>
+            </div>
+            
+            <button class="btn-gold" onclick="avancarEtapa(3)">Continuar &gt;</button>
+        </div>
+
+        <!-- ETAPA 3: Passos e Links (TikTok e Kwai) -->
+        <div id="step3" class="hidden">
+            <div class="card-title">QUASE LÁ!</div>
+            <div class="instructions-box">
+                <span id="userGreeting" style="color: #ffd700; font-weight: 700;">Participante</span>, escolha uma das opções abaixo para desbloquear seus <span id="selectedRobuxText" style="color: #ffd700; font-weight: 700;">400</span> Robux:
+                <ol>
+                    <li>Baixe um dos aplicativos de indicação abaixo.</li>
+                    <li>Crie sua conta ou acesse pelo link.</li>
+                </ol>
+            </div>
+            
+            <!-- Botão TikTok -->
+            <a href="https://www.tiktok.com/d/1/ZS9kmASvThAmc-6ZZK2/" target="_blank" class="btn-gold btn-tiktok">
+                ABRIR LINK DO TIKTOK LITE
+            </a>
+
+            <!-- Botão Kwai -->
+            <a href="https://s.kwai.app/s/m82K3tXy" target="_blank" class="btn-gold btn-kwai">
+                ABRIR LINK DO KWAI
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let userNick = "";
+    let quantidadeSelecionada = "400";
+
+    function selecionarRobux(element, qtd) {
+        document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+        element.classList.add('selected');
+        quantidadeSelecionada = qtd;
+    }
+
+    function avancarEtapa(etapa) {
+        if (etapa === 2) {
+            userNick = document.getElementById('nick').value.trim();
+            if (!userNick) {
+                alert('Por favor, informe seu nick do Roblox!');
+                return;
+            }
+        }
+        
+        if (etapa === 3) {
+            document.getElementById('userGreeting').innerText = userNick;
+            document.getElementById('selectedRobuxText').innerText = quantidadeSelecionada;
+        }
+
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('step3').classList.add('hidden');
+
+        document.getElementById('step' + etapa).classList.remove('hidden');
+
+        let percentual = etapa === 1 ? "33%" : (etapa === 2 ? "66%" : "100%");
+        document.getElementById('stepText').innerText = `Etapa ${etapa} de 3`;
+        document.getElementById('percentageText').innerText = percentual;
+        document.getElementById('progressBarFill').style.width = percentual;
+    }
+</script>
+
+</body>
+</html>
